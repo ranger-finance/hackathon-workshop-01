@@ -33,13 +33,28 @@ By the end of this workshop, you will have:
 
 1. **Node.js v18+** installed
 2. **pnpm** installed (`npm install -g pnpm`)
-3. **3 Solana Keypair files** (JSON format):
+3. **Solana CLI** installed ([install guide](https://docs.solanalabs.com/cli/install))
+4. **3 Solana Keypair files** (JSON format):
    - **Admin** — manages vault configuration, adds adaptors
    - **Manager** — initializes strategies, allocates funds
    - **User** — deposits/withdraws from the vault
-4. **Solana RPC URL** (e.g. from [Helius](https://helius.dev), [Triton](https://triton.one), or [QuickNode](https://quicknode.com))
-5. **SOL in all 3 wallets** for transaction fees
-6. **Token balance** (e.g. USDC) in the User wallet for depositing
+
+   Generate each keypair using the Solana CLI:
+
+   ```bash
+   solana-keygen new --outfile ~/admin.json
+   solana-keygen new --outfile ~/manager.json
+   solana-keygen new --outfile ~/user.json
+   ```
+
+   To view the public key of a keypair:
+
+   ```bash
+   solana-keygen pubkey ~/admin.json
+   ```
+5. **Solana RPC URL** (e.g. from [Helius](https://helius.dev), [Triton](https://triton.one), or [QuickNode](https://quicknode.com))
+6. **SOL in all 3 wallets** for transaction fees
+7. **Token balance** (e.g. USDC) in the User wallet for depositing
 
 ---
 
