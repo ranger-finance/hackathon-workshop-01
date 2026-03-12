@@ -17,13 +17,13 @@ By the end of this workshop, you will have:
 - [Architecture Overview](#architecture-overview)
 - [Step 0: Environment Setup](#step-0-environment-setup)
 - [Step 1: Initialize Vault](#step-1-initialize-vault-admin)
-- [Step 2: Deposit into Vault](#step-2-deposit-into-vault-user)
-- [Step 3: Add Jupiter (Spot) Adaptor](#step-3-add-jupiter-spot-adaptor-admin)
-- [Step 4: Initialize Jupiter Earn Strategy](#step-4-initialize-jupiter-earn-strategy-manager)
-- [Step 5: Add Drift Adaptor](#step-5-add-drift-adaptor-admin)
-- [Step 6: Initialize Drift Earn Strategy](#step-6-initialize-drift-earn-strategy-manager)
-- [Step 7: Add Kamino Adaptor](#step-7-add-kamino-adaptor-admin)
-- [Step 8: Initialize Kamino Market Strategy](#step-8-initialize-kamino-market-strategy-manager)
+- [Step 2: Add Jupiter (Spot) Adaptor](#step-2-add-jupiter-spot-adaptor-admin)
+- [Step 3: Initialize Jupiter Earn Strategy](#step-3-initialize-jupiter-earn-strategy-manager)
+- [Step 4: Add Drift Adaptor](#step-4-add-drift-adaptor-admin)
+- [Step 5: Initialize Drift Earn Strategy](#step-5-initialize-drift-earn-strategy-manager)
+- [Step 6: Add Kamino Adaptor](#step-6-add-kamino-adaptor-admin)
+- [Step 7: Initialize Kamino Market Strategy](#step-7-initialize-kamino-market-strategy-manager)
+- [Step 8: Deposit into Vault](#step-8-deposit-into-vault-user)
 - [Step 9: Run the Rebalance Bot](#step-9-run-the-rebalance-bot)
 - [Resources](#resources)
 
@@ -187,30 +187,7 @@ LUT: <LOOKUP_TABLE_ADDRESS>    # <-- copy this
 
 ---
 
-## Step 2: Deposit into Vault (User)
-
-**Repo:** `base-scripts`
-**Script:** `src/scripts/user-deposit-vault.ts`
-**Role:** User
-
-Deposits tokens from the User wallet into the vault, receiving LP tokens in return.
-
-```bash
-cd base-scripts
-pnpm ts-node src/scripts/user-deposit-vault.ts
-```
-
-**What happens:**
-1. If the asset is SOL, wraps to wSOL automatically
-2. Creates the user's LP token account if needed
-3. Calls `createDepositVaultIx` with the configured `depositAmountVault`
-4. If the asset was SOL, unwraps remaining wSOL
-
-**Configuration:** Set `depositAmountVault` in `config/base.ts` (in smallest units, e.g. `1_000_000` = 1 USDC).
-
----
-
-## Step 3: Add Jupiter (Spot) Adaptor (Admin)
+## Step 2: Add Jupiter (Spot) Adaptor (Admin)
 
 **Repo:** `spot-scripts`
 **Script:** `src/scripts/admin-add-adaptor.ts`
@@ -229,7 +206,7 @@ pnpm ts-node src/scripts/admin-add-adaptor.ts
 
 ---
 
-## Step 4: Initialize Jupiter Earn Strategy (Manager)
+## Step 3: Initialize Jupiter Earn Strategy (Manager)
 
 **Repo:** `spot-scripts`
 **Script:** `src/scripts/manager-initialize-earn.ts`
@@ -252,7 +229,7 @@ No additional configuration needed beyond `config/base.ts`.
 
 ---
 
-## Step 5: Add Drift Adaptor (Admin)
+## Step 4: Add Drift Adaptor (Admin)
 
 **Repo:** `drift-scripts`
 **Script:** `src/scripts/admin-add-adaptor.ts`
@@ -271,7 +248,7 @@ pnpm ts-node src/scripts/admin-add-adaptor.ts
 
 ---
 
-## Step 6: Initialize Drift Earn Strategy (Manager)
+## Step 5: Initialize Drift Earn Strategy (Manager)
 
 **Repo:** `drift-scripts`
 **Script:** `src/scripts/manager-init-earn.ts`
@@ -302,7 +279,7 @@ export const driftMarketIndex = DRIFT.SPOT.USDC.MARKET_INDEX; // Market Index 0 
 
 ---
 
-## Step 7: Add Kamino Adaptor (Admin)
+## Step 6: Add Kamino Adaptor (Admin)
 
 **Repo:** `kamino-scripts`
 **Script:** `src/scripts/admin-add-adaptor.ts`
@@ -321,7 +298,7 @@ pnpm ts-node src/scripts/admin-add-adaptor.ts
 
 ---
 
-## Step 8: Initialize Kamino Market Strategy (Manager)
+## Step 7: Initialize Kamino Market Strategy (Manager)
 
 **Repo:** `kamino-scripts`
 **Script:** `src/scripts/manager-initialize-market.ts`
@@ -345,6 +322,29 @@ pnpm ts-node src/scripts/manager-initialize-market.ts
 2. Creates token accounts for the strategy authority
 3. Calls `createInitializeStrategyIx` with Kamino-specific remaining accounts (obligation, farm state, user metadata, etc.)
 4. Extends the LUT
+
+---
+
+## Step 8: Deposit into Vault (User)
+
+**Repo:** `base-scripts`
+**Script:** `src/scripts/user-deposit-vault.ts`
+**Role:** User
+
+Deposits tokens from the User wallet into the vault, receiving LP tokens in return. This step is done after all strategies are initialized so that the rebalance bot can immediately begin allocating funds across strategies.
+
+```bash
+cd base-scripts
+pnpm ts-node src/scripts/user-deposit-vault.ts
+```
+
+**What happens:**
+1. If the asset is SOL, wraps to wSOL automatically
+2. Creates the user's LP token account if needed
+3. Calls `createDepositVaultIx` with the configured `depositAmountVault`
+4. If the asset was SOL, unwraps remaining wSOL
+
+**Configuration:** Set `depositAmountVault` in `config/base.ts` (in smallest units, e.g. `1_000_000` = 1 USDC).
 
 ---
 
@@ -421,13 +421,13 @@ Use this to track your progress:
 
 - [ ] **Setup:** Clone repos, install deps, configure `.env` and `config/base.ts`
 - [ ] **Step 1:** Initialize vault → save `vaultAddress` and `lookupTableAddress`
-- [ ] **Step 2:** Deposit funds into vault
-- [ ] **Step 3:** Add Jupiter/Spot adaptor
-- [ ] **Step 4:** Initialize Jupiter Earn strategy
-- [ ] **Step 5:** Add Drift adaptor
-- [ ] **Step 6:** Initialize Drift Earn strategy
-- [ ] **Step 7:** Add Kamino adaptor
-- [ ] **Step 8:** Initialize Kamino Market strategy
+- [ ] **Step 2:** Add Jupiter/Spot adaptor
+- [ ] **Step 3:** Initialize Jupiter Earn strategy
+- [ ] **Step 4:** Add Drift adaptor
+- [ ] **Step 5:** Initialize Drift Earn strategy
+- [ ] **Step 6:** Add Kamino adaptor
+- [ ] **Step 7:** Initialize Kamino Market strategy
+- [ ] **Step 8:** Deposit funds into vault
 - [ ] **Step 9:** Configure and run the rebalance bot
 
 ---
